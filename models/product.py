@@ -1,9 +1,7 @@
-from peewee import Model, CharField, DecimalField
-from .db import db
+"""Legacy compatibility module for the untouched Order model."""
 
-class Product(Model):
-    name = CharField()
-    price = DecimalField()
+from .book import Book
 
-    class Meta:
-        database = db
+# Order currently imports Product. Keep that import working while the
+# application uses Book and the database uses the book table.
+Product = Book
