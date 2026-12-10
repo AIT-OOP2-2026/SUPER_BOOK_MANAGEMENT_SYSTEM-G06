@@ -26,4 +26,16 @@ def initialize_database():
             'ALTER TABLE "order" ADD COLUMN quantity INTEGER NOT NULL DEFAULT 1'
         )
     db.create_tables(MODELS, safe=True)
+
+    if Book.select().count() == 0:
+        sample_books = [
+            {"title": "ONE PIECE 1巻", "author": "尾田栄一郎", "isbn": "01", "category": "漫画", "stack": 5},
+            {"title": "週刊少年ジャンプ", "author": "集英社", "isbn": "02", "category": "雑誌", "stack": 3},
+            {"title": "こころ", "author": "夏目漱石", "isbn": "03", "category": "文庫", "stack": 8},
+            {"title": "Python入門", "author": "山田太郎", "isbn": "04", "category": "その他", "stack": 2},
+            {"title": "Flask実践ガイド", "author": "佐藤花子", "isbn": "05", "category": "その他", "stack": 10},
+        ]
+        Book.insert_many(sample_books).execute()
+
+
     db.close()
