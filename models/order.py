@@ -1,11 +1,10 @@
-from peewee import Model, ForeignKeyField, DateTimeField
+from peewee import Model, ForeignKeyField, DateTimeField, IntegerField
 from .db import db
-from .user import User
-from .product import Product
+from .book import Book
 
 class Order(Model):
-    user = ForeignKeyField(User, backref='orders')
-    product = ForeignKeyField(Product, backref='orders')
+    book = ForeignKeyField(Book, backref='orders')
+    quantity = IntegerField()
     order_date = DateTimeField()
 
     class Meta:
