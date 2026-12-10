@@ -17,7 +17,13 @@
         <label>ISBN: <input type="text" name="isbn" value="{{ book.isbn }}" required></label><br>
         <label>タイトル: <input type="text" name="title" value="{{ book.title }}" required></label><br>
         <label>著者: <input type="text" name="author" value="{{ book.author }}" required></label><br>
-        <label>カテゴリ: <input type="text" name="category" value="{{ book.category }}" required></label><br>
+        <label>カテゴリ:
+            <select name="category" required>
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if book.category == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </label><br>
         <label>在庫数: <input type="number" name="stack" value="{{ book.stack }}" required></label><br>
         <button type="submit">保存</button>
     </form>

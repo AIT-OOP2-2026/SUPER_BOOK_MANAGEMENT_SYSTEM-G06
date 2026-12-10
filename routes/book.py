@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Book
+from models import Book, BOOK_CATEGORIES
 
 # Blueprintの作成
 book_bp = Blueprint('book', __name__, url_prefix='/books')
@@ -29,7 +29,7 @@ def add():
         )
         return redirect(url_for('book.list'))
     
-    return render_template('book_add.html')
+    return render_template('book_add.html', categories=BOOK_CATEGORIES)
 
 
 @book_bp.route('/edit/<int:book_id>', methods=['GET', 'POST'])
@@ -47,4 +47,6 @@ def edit(book_id):
         book.save()
         return redirect(url_for('book.list'))
 
-    return render_template('book_edit.html', book=book)
+    return render_template(
+        'book_edit.html', book=book, categories=BOOK_CATEGORIES
+    )

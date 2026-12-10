@@ -17,18 +17,18 @@
         <thead>
             <tr>
                 <th>&nbsp;</th>
-                <th>ユーザー</th>
-                <th>製品</th>
-                <th>注文日</th>
+                <th>ISBN</th>
+                <th>個数</th>
+                <th>タイトル</th>
             </tr>
         </thead>
         <tbody>
             {% for order in items %}
             <tr>
                 <td><a href="{{ url_for('order.edit', order_id=order.id) }}">編集</a></td>
-                <td>{{ order.user.name }}</td>
-                <td>{{ order.product.name }}</td>
-                <td>{{ order.order_date }}</td>
+                <td>{{ order.book.isbn }}</td>
+                <td>{{ order.quantity }}</td>
+                <td>{{ order.book.title }}</td>
             </tr>
             {% endfor %}
         </tbody>
