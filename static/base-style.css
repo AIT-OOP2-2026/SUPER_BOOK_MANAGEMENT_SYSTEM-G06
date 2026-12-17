@@ -37,3 +37,18 @@ th {
 .breadcrumb li:nth-last-child()::after {
   content: "";
 }
+
+.home-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+}
+
+.chart-area {
+  width: min(60vw, 720px);
+}
+
+.chart-container {
+  position: relative;
+  height: 360px;
+}
