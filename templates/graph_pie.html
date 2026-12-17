@@ -1,0 +1,16 @@
+<h2>ジャンル別販売割合</h2>
+<div class="chart-container">
+    <canvas id="category-pie-chart"></canvas>
+</div>
+<script>
+    new Chart(document.getElementById('category-pie-chart'), {
+        type: 'pie',
+        data: {
+            labels: {{ pie_labels | tojson }},
+            datasets: [{
+                data: {{ pie_data | tojson }},
+                backgroundColor: ['#4e79a7', '#f28e2b', '#e15759', '#76b7b2']
+            }]
+        }
+    });
+</script>
