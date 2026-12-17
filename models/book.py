@@ -8,6 +8,7 @@ class Book(Model):
     title = CharField()
     author = CharField()
     category = CharField()
+    price = IntegerField(default=0)
     stack = IntegerField()
 
     class Meta:
