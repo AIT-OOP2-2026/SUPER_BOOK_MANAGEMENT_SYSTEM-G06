@@ -29,11 +29,11 @@ def initialize_database():
 
     if Book.select().count() == 0:
         sample_books = [
-            {"title": "ONE PIECE 1巻", "author": "尾田栄一郎", "isbn": "01", "category": "漫画", "stack": 5},
-            {"title": "週刊少年ジャンプ", "author": "集英社", "isbn": "02", "category": "雑誌", "stack": 3},
-            {"title": "こころ", "author": "夏目漱石", "isbn": "03", "category": "文庫", "stack": 8},
-            {"title": "Python入門", "author": "山田太郎", "isbn": "04", "category": "その他", "stack": 2},
-            {"title": "Flask実践ガイド", "author": "佐藤花子", "isbn": "05", "category": "その他", "stack": 10},
+            {"title": "ONE PIECE 1巻", "author": "尾田栄一郎", "isbn": "01", "category": "漫画","price": 1000, "stack": 5},
+            {"title": "週刊少年ジャンプ", "author": "集英社", "isbn": "02", "category": "雑誌", "price": 200, "stack": 3},
+            {"title": "こころ", "author": "夏目漱石", "isbn": "03", "category": "文庫", "price": 800, "stack": 8},
+            {"title": "Python入門", "author": "山田太郎", "isbn": "04", "category": "その他", "price": 1500, "stack": 2},
+            {"title": "Flask実践ガイド", "author": "佐藤花子", "isbn": "05", "category": "その他", "price": 2500, "stack": 10},
         ]
         Book.insert_many(sample_books).execute()
 
