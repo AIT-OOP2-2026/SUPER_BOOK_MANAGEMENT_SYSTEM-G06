@@ -1,0 +1,25 @@
+<h2>ISBN別販売冊数</h2>
+<div class="chart-container">
+    <canvas id="book-sales-chart"></canvas>
+</div>
+<script>
+    new Chart(document.getElementById('book-sales-chart'), {
+        type: 'bar',
+        data: {
+            labels: {{ chart_labels | tojson }},
+            datasets: [{
+                label: '販売冊数',
+                data: {{ chart_data | tojson }},
+                backgroundColor: '#4e79a7'
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { stepSize: 1 }
+                }
+            }
+        }
+    });
+</script>
