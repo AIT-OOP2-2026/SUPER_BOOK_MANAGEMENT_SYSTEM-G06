@@ -19,12 +19,14 @@ def add():
         title = request.form['title']
         author = request.form['author']
         category = request.form['category']
-        stack = request.form['stack']
+        price = int(request.form['price'])
+        stack = int(request.form['stack'])
         Book.create(
             isbn=isbn,
             title=title,
             author=author,
             category=category,
+            price=price,
             stack=stack,
         )
         return redirect(url_for('book.list'))
@@ -43,7 +45,8 @@ def edit(book_id):
         book.title = request.form['title']
         book.author = request.form['author']
         book.category = request.form['category']
-        book.stack = request.form['stack']
+        book.price = int(request.form['price'])
+        book.stack = int(request.form['stack'])
         book.save()
         return redirect(url_for('book.list'))
 

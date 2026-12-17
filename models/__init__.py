@@ -25,6 +25,13 @@ def initialize_database():
         db.execute_sql(
             'ALTER TABLE "order" ADD COLUMN quantity INTEGER NOT NULL DEFAULT 1'
         )
+    book_columns = {
+        row[1] for row in db.execute_sql('PRAGMA table_info("book")').fetchall()
+    }
+    if book_columns and 'price' not in book_columns:
+        db.execute_sql(
+            'ALTER TABLE "book" ADD COLUMN price INTEGER NOT NULL DEFAULT 0'
+        )
     db.create_tables(MODELS, safe=True)
 
     if Book.select().count() == 0:
