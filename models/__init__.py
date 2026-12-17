@@ -13,18 +13,12 @@ MODELS = [
 # データベースの初期化関数
 def initialize_database():
     db.connect()
-    # Replace the legacy Product table with the new Book table.
+    # アプリ起動時にデータベースを初期化し、既存データを引き継がない。
     db.execute_sql('PRAGMA foreign_keys = OFF')
+    db.execute_sql('DROP TABLE IF EXISTS "order"')
+    db.execute_sql('DROP TABLE IF EXISTS book')
     db.execute_sql('DROP TABLE IF EXISTS product')
-    order_columns = {
-        row[1] for row in db.execute_sql('PRAGMA table_info("order")').fetchall()
-    }
-    if 'product_id' in order_columns and 'book_id' not in order_columns:
-        db.execute_sql('ALTER TABLE "order" RENAME COLUMN product_id TO book_id')
-    if order_columns and 'quantity' not in order_columns:
-        db.execute_sql(
-            'ALTER TABLE "order" ADD COLUMN quantity INTEGER NOT NULL DEFAULT 1'
-        )
+    db.execute_sql('DROP TABLE IF EXISTS user')
     db.create_tables(MODELS, safe=True)
 
     if Book.select().count() == 0:
