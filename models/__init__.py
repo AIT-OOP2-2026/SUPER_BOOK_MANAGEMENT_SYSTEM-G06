@@ -1,12 +1,14 @@
 from .db import db
 from .user import User
 from .book import Book, BOOK_CATEGORIES
+from .book_sales import BookSale
 from .order import Order
 
 # モデルのリストを定義しておくと、後でまとめて登録しやすくなります
 MODELS = [
     User,
     Book,
+    BookSale,
     Order,
 ]
 
@@ -16,9 +18,10 @@ def initialize_database():
     # アプリ起動時にデータベースを初期化し、既存データを引き継がない。
     db.execute_sql('PRAGMA foreign_keys = OFF')
     db.execute_sql('DROP TABLE IF EXISTS "order"')
+
+    db.execute_sql('DROP TABLE IF EXISTS book_sales')
     db.execute_sql('DROP TABLE IF EXISTS book')
     db.execute_sql('DROP TABLE IF EXISTS product')
-
     db.execute_sql('DROP TABLE IF EXISTS user')
 
     db.create_tables(MODELS, safe=True)

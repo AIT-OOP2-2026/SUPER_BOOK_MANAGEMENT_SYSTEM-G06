@@ -1,5 +1,5 @@
 from flask import Blueprint, render_template, request, redirect, url_for
-from models import Order, Book
+from models import Order, Book, BookSale
 from datetime import datetime
 
 # Blueprintの作成
@@ -16,10 +16,11 @@ def list():
 def add():
     if request.method == 'POST':
         isbn = request.form['isbn']
-        quantity = request.form['quantity']
+        quantity = int(request.form['quantity'])
         book = Book.get(Book.isbn == isbn)
         order_date = datetime.now()
         Order.create(book=book, quantity=quantity, order_date=order_date)
+        BookSale.add_sold_count(isbn, quantity)
         return redirect(url_for('order.list'))
     
     books = Book.select()
@@ -34,10 +35,14 @@ def edit(order_id):
 
     if request.method == 'POST':
         isbn = request.form['isbn']
-        quantity = request.form['quantity']
+        quantity = int(request.form['quantity'])
+        old_isbn = order.book.isbn
+        old_quantity = order.quantity
         order.book = Book.get(Book.isbn == isbn)
         order.quantity = quantity
         order.save()
+        BookSale.add_sold_count(old_isbn, -old_quantity)
+        BookSale.add_sold_count(isbn, quantity)
         return redirect(url_for('order.list'))
 
     books = Book.select()
