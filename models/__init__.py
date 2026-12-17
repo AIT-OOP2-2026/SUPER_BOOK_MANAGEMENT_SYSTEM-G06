@@ -18,7 +18,9 @@ def initialize_database():
     db.execute_sql('DROP TABLE IF EXISTS "order"')
     db.execute_sql('DROP TABLE IF EXISTS book')
     db.execute_sql('DROP TABLE IF EXISTS product')
+
     db.execute_sql('DROP TABLE IF EXISTS user')
+
     db.create_tables(MODELS, safe=True)
 
     if Book.select().count() == 0:
