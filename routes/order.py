@@ -20,6 +20,8 @@ def add():
         book = Book.get(Book.isbn == isbn)
         order_date = datetime.now()
         Order.create(book=book, quantity=quantity, order_date=order_date)
+        book.stack -= quantity
+        book.save()
         BookSale.add_sold_count(isbn, quantity)
         return redirect(url_for('order.list'))
     
@@ -38,7 +40,13 @@ def edit(order_id):
         quantity = int(request.form['quantity'])
         old_isbn = order.book.isbn
         old_quantity = order.quantity
-        order.book = Book.get(Book.isbn == isbn)
+        old_book = order.book
+        new_book = Book.get(Book.isbn == isbn)
+        old_book.stack += old_quantity
+        old_book.save()
+        new_book.stack -= quantity
+        new_book.save()
+        order.book = new_book
         order.quantity = quantity
         order.save()
         BookSale.add_sold_count(old_isbn, -old_quantity)
